@@ -8,6 +8,11 @@
 #hosts = localhost:5232
 hosts = 0.0.0.0:5232
 
+# Server to use
+# Value: builtin | cheroot | hypercorn (hypercorn is not installed in this image)
+#type = builtin
+type = cheroot
+
 [auth]
 
 # Authentication method
