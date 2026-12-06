@@ -24,24 +24,17 @@ LABEL maintainer="Thomas Queste <tom@tomsquest.com>" \
       org.label-schema.vcs-url="https://github.com/tomsquest/docker-radicale" \
       org.label-schema.schema-version="1.0"
 
-RUN apk add --no-cache --virtual=build-dependencies \
-        gcc \
-        musl-dev \
-        libffi-dev \
-        python3-dev \
-    && apk add --no-cache \
+RUN apk add --no-cache \
         curl \
         git \
         openssh-client-default \
         shadow \
         su-exec \
         tzdata \
-        wget \
         python3 \
         py3-pip \
     && python -m venv /venv \
-    && /venv/bin/pip install --no-cache-dir radicale==$VERSION passlib[bcrypt] argon2-cffi pytz ldap3 \
-    && apk del --purge build-dependencies \
+    && /venv/bin/pip install --no-cache-dir "radicale[bcrypt,argon2,ldap,oauth2,rabbitmq,cheroot]==$VERSION" \
     && addgroup -g $BUILD_GID radicale \
     && adduser -D -s /bin/false -H -u $BUILD_UID -G radicale radicale \
     && mkdir -p /config /data \
