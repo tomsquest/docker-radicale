@@ -63,7 +63,6 @@ Enhanced Docker image for <a href="https://radicale.org">Radicale</a>, the CalDA
 * :gear: **Easy configuration**: configure Radicale using environment variables (e.g., `RADICALE_CONFIG_SERVER_HOSTS=0.0.0.0:5232`)
 * :sparkles: **Batteries included**:
     * git and ssh included for [versioning](https://github.com/tomsquest/docker-radicale/#versioning-with-git)
-    * Python pytz for proper timezone handling
     * Radicale extras:
         * `bcrypt` and `argon2` for password hashing
         * `ldap` for [LDAP authentication](https://github.com/Kozea/Radicale/wiki/LDAP-authentication)
