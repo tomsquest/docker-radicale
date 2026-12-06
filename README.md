@@ -68,7 +68,7 @@ Enhanced Docker image for <a href="https://radicale.org">Radicale</a>, the CalDA
         * `ldap` for [LDAP authentication](https://github.com/Kozea/Radicale/wiki/LDAP-authentication)
         * `oauth2` for OAuth2 authentication
         * `rabbitmq` for the RabbitMQ hook
-        * `cheroot` as the HTTP server (`[server] type = cheroot`)
+        * `cheroot` as the HTTP server (as recommended by Radicale for production)
 
 ## Changelog
 
