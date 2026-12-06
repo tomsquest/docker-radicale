@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - master
-# GITHUB_TOKEN is read-only: writes (tags, releases, PRs) go through the RELEASE_TOKEN PAT
 permissions:
   contents: read
 concurrency:

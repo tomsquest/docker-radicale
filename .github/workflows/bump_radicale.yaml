@@ -7,7 +7,6 @@ on:
         required: false
   schedule:
     - cron: '0 6 * * *'
-# GITHUB_TOKEN is read-only: writes (tags, releases, PRs) go through the RELEASE_TOKEN PAT
 permissions:
   contents: read
 concurrency:
