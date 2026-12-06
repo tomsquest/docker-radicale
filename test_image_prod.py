@@ -1,3 +1,4 @@
+import shlex
 import subprocess
 
 import pytest
@@ -68,3 +69,57 @@ def test_data_folder_writable(host):
     assert host.file(folder).user == "radicale"
     assert host.file(folder).group == "radicale"
     assert host.file(folder).mode == 0o770
+
+
+def curl(host, args):
+    """Run curl inside the container, waiting for Radicale to accept connections."""
+    return host.run(
+        "curl --silent --show-error --fail --retry 10 --retry-connrefused --retry-delay 1 "
+        + args
+    )
+
+
+def test_extras_importable(host):
+    # pip only warns on an unknown extra, so a renamed/removed Radicale extra
+    # would silently drop its dependency from the image.
+    host.check_output(
+        "/venv/bin/python -c 'import bcrypt, argon2, ldap3, requests, pika, cheroot'"
+    )
+
+
+def test_http_served_by_cheroot(host):
+    response = curl(host, "--include http://localhost:5232/.web/")
+    assert response.rc == 0, response.stderr
+    assert response.stdout.startswith("HTTP/1.1 200")
+    assert "Server: Cheroot/" in response.stdout
+
+
+def test_caldav_round_trip(host):
+    # [auth] type = none accepts any login, which gives a principal to write under
+    base = "--user test:test http://localhost:5232/test"
+    event = (
+        "BEGIN:VCALENDAR\r\n"
+        "VERSION:2.0\r\n"
+        "PRODID:-//docker-radicale//test//EN\r\n"
+        "BEGIN:VEVENT\r\n"
+        "UID:round-trip\r\n"
+        "DTSTAMP:20260101T000000Z\r\n"
+        "DTSTART:20260101T100000Z\r\n"
+        "SUMMARY:Round trip\r\n"
+        "END:VEVENT\r\n"
+        "END:VCALENDAR\r\n"
+    )
+
+    mkcalendar = curl(host, f"--request MKCALENDAR {base}/cal/")
+    assert mkcalendar.rc == 0, mkcalendar.stderr
+
+    put = host.run(
+        f"printf %s {shlex.quote(event)} | curl --silent --show-error --fail "
+        f"--request PUT --header 'Content-Type: text/calendar' --data-binary @- "
+        f"{base}/cal/event.ics"
+    )
+    assert put.rc == 0, put.stderr
+
+    get = curl(host, f"{base}/cal/event.ics")
+    assert get.rc == 0, get.stderr
+    assert "SUMMARY:Round trip" in get.stdout
