@@ -7,6 +7,8 @@ on:
         required: false
   schedule:
     - cron: '0 6 * * *'
+permissions:
+  contents: read
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
@@ -14,7 +16,7 @@ jobs:
   bump:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Compare Radicale versions
         id: versions
@@ -68,7 +70,7 @@ jobs:
 
       - name: Open pull request
         if: steps.versions.outputs.latest
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           # A PAT (not GITHUB_TOKEN) so that the build workflow runs on this PR
           token: ${{ secrets.RELEASE_TOKEN }}
