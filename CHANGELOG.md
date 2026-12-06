@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [3.9.3.1] - 2026-12-06
+
+## Added
+
+- [Install Radicale extras `bcrypt`, `argon2`, `ldap`, `oauth2`, `rabbitmq` and `cheroot`](https://github.com/tomsquest/docker-radicale/pull/254) (supersedes [#251](https://github.com/tomsquest/docker-radicale/pull/251))
+
+## Changed
+
+- [Use `cheroot` as the default HTTP server (`[server] type = cheroot`)](https://github.com/tomsquest/docker-radicale/pull/254)
+- [Custom builds now require `VERSION` >= 3.9.1, the first Radicale version with these extras](https://github.com/tomsquest/docker-radicale/pull/254)
+- [Bump GitHub Actions, pin them to commit SHAs, and make the workflow `GITHUB_TOKEN` read-only](https://github.com/tomsquest/docker-radicale/pull/253)
+
+## Removed
+
+- [Build dependencies (`gcc`, `musl-dev`, `libffi-dev`, `python3-dev`), `pytz` and `wget` are no longer installed](https://github.com/tomsquest/docker-radicale/pull/254)
+
 ## [3.9.3.0] - 2026-12-05
 
 ## Changed
