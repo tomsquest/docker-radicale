@@ -23,7 +23,7 @@ Enhanced Docker image for <a href="https://radicale.org">Radicale</a>, the CalDA
 - [Changelog](#changelog)
 - [Versions](#versions)
   - [Version Tag Format](#version-tag-format)
-  - [Latest version](#latest-version)
+  - [Latest, major and minor versions](#latest-major-and-minor-versions)
 - [Architectures](#architectures)
 - [Running](#running)
   - [Option 1: **Basic** instruction](#option-1-basic-instruction)
@@ -76,14 +76,16 @@ Enhanced Docker image for <a href="https://radicale.org">Radicale</a>, the CalDA
 
 ## Versions
 
-Two image versions are available:
+Three kinds of image tags are available:
 
 - **`latest`**: Based on `alpine:3` with **daily** automated builds to include the most recent security patches
+- **Major and minor tags** (e.g., `3` and `3.9`): Same image as `latest`, but limited to a major or minor version of Radicale
 - **Version tags** (e.g., `1.2.3.4`): Specific Radicale versions with image updates
 
 **Which should you use?**
 
 - Use `tomsquest/docker-radicale:latest` for always-updated security patches (daily build)
+- Use `tomsquest/docker-radicale:3` for the same daily updates, without moving to the next major version of Radicale
 - Use `tomsquest/docker-radicale:$version` for stability with a specific Radicale version
 
 ### Version Tag Format
@@ -95,9 +97,10 @@ For example, in `1.2.3.4`:
 - `1.2.3` is the Radicale version
 - The final `.4` is our image revision number, incremented for image-specific updates
 
-### Latest version
+### Latest, major and minor versions
 
-- `latest` is build every day
+- `latest`, and the tags of the current major and minor versions, are built every day
+- A major or minor tag is no longer updated, even for security patches, once Radicale moves past it: `3.9` stops when `3.10` is released, while `3` continues
 - [Check the Releases page on GitHub](https://github.com/tomsquest/docker-radicale/releases)
 
 ## Architectures
@@ -407,7 +410,8 @@ the image to Docker Hub.
 
 The workflow can also be run on demand from the Actions tab, optionally with a version to
 update to, to release a version that was skipped. A version older than the one currently
-pinned is rejected: `master` must not go backwards, or `latest` would downgrade with it.
+pinned is rejected: `master` must not go backwards, or `latest` and the major and
+minor tags would downgrade with it.
 
 ### Releasing a change to the image itself
 
@@ -416,8 +420,8 @@ manually, when they are worth a fixed version:
 [draft a new release](https://github.com/tomsquest/docker-radicale/releases/new) with the next
 revision as the tag, e.g. `3.8.0.1`. Creating the tag builds and pushes the image.
 
-Note: the `latest` tag is generated automatically on each push (and daily), so such a change is
-already available there beforehand.
+Note: the `latest`, major and minor tags (e.g. `3` and `3.8`) are generated automatically on each
+push (and daily), so such a change is already available there beforehand.
 
 ### Maintenance
 
