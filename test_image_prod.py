@@ -53,7 +53,7 @@ def test_port(host):
 
 
 def test_version(host):
-    assert host.check_output("/venv/bin/radicale --version") == "3.9.3"
+    assert host.check_output("/venv/bin/radicale --version") == "3.9.4"
 
 
 def test_user(host):

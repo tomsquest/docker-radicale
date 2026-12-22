@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [3.9.4.0] - 2026-12-22
+
+## Changed
+
+- [Update to Radicale 3.9.4](https://github.com/Kozea/Radicale/releases/tag/v3.9.4)
+
 ## [3.9.3.1] - 2026-12-06
 
 ## Added
